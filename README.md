@@ -35,7 +35,7 @@ The project combines ordinary mathematical proofs, computational verification, a
 
 ## Contributors
 
-The MFDE preprint lists Shunsuke NAKAO (Independent Researcher) and Ryotaro HATANAKA in provisional order. Ryotaro HATANAKA's affiliation and the final order await confirmation.
+Project ABYSS is a collaboration between Shunsuke NAKAO and Ryotaro HATANAKA. MFDE is led by NAKAO, with proposed sole authorship. HATANAKA leads separate geometric-inference research including Jacobi/Gegenbauer reproducing-kernel applications and neighborhood structure. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the distinction between project contributions and manuscript authorship. The revised attribution awaits confirmation before public release.
 
 ## Research Integrity
 

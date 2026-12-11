@@ -29,11 +29,10 @@ Author and license fields await approval. The citation file and release text are
 
 ## Final author review
 
-See [AUTHORS.md](AUTHORS.md) for the provisional author order and affiliation.
+See [AUTHORS.md](AUTHORS.md) for the proposed sole author and MFDE-specific contribution record. See [project contributions](../CONTRIBUTORS.md) for the separate ABYSS research streams.
 Proposed CC BY 4.0 covers the paper, supplement and original research prose.
 Proposed MIT covers original Python and Lean code within the rights holders' authority.
 See [paper terms](LICENSE-PAPER) and [code terms](LICENSE-CODE).
 Third-party material and dependencies retain their existing terms. Both grants await rights-holder approval.
 
-The author-review PDFs were rebuilt from the included LaTeX with MiKTeX 26.5.
-All 16 pages were inspected. Final authorship and permissions await approval.
+The author-review PDFs were rebuilt from the included LaTeX for the proposed sole-authorship revision. Final attribution, manuscript and permissions await approval.

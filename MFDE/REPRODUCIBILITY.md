@@ -2,7 +2,7 @@
 
 ## Integrity and exact examples
 
-In the unmodified repository root run `python -B verification/check.py` with Python 3.11+ and no optimization flags. It checks coverage and SHA-256 for every delivered file except the manifest itself. It then runs both programs in experiments/ and compares their JSON to verification/. No network, data files outside the repository, randomness or third-party Python libraries are required. A separate manifest provided with the downloads identifies the two ZIP files and four PDFs.
+In the unmodified repository root run `python -B verification/check.py` with Python 3.11+ and no optimization flags. It checks coverage and SHA-256 for every delivered file except the manifest itself. It then runs both programs in experiments/ and compares their JSON to verification/. No network, data files outside the repository, randomness or third-party Python libraries are required. The MFDE manifest applies to this revised candidate; any earlier archive-level fingerprints refer only to the earlier versions.
 
 - release_checks.py enumerates conditional likelihoods for a reversed pair and a two-diamond chain. It compares exact Parseval energy with a sum derived from even-degree masks, computes trace differences by walk propagation, and checks path/cycle inequalities on a grid of rational laws. At signal 1/16 the 512-sign chain gives energy 1/68719476736.
 - finite_checks.py counts shortest cycles in three rings, checks cover walks, implements Bellman recursion and fixed plans, and checks degree preservation in finite chain replacements. Expected B6 numerators at budgets 5/6/7 are 547/552, 2028/2052 and 7579/7703 (adaptive/nonadaptive).

@@ -8,7 +8,5 @@ Suggested tag after approval: v1.0.0. Confirm authors, citation, licenses, sourc
 
 ## Final author-review draft
 
-The sources and citation metadata carry the provisional author list.
-The license terms and HATANAKA affiliation await confirmation.
-The regenerated PDFs passed visual review (10 article pages and 6 supplement pages).
-Status: READY FOR FINAL AUTHOR APPROVAL.
+The sources and citation metadata carry the proposed sole author, Shunsuke NAKAO. Project ABYSS contributions are recorded separately. Revised attribution, final manuscript, license grants and release authorization await confirmation.
+Status: AUTHORSHIP REVISION FOR REVIEW — NOT APPROVED FOR PUBLIC RELEASE.

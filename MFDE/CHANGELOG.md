@@ -13,3 +13,10 @@
 - Added provisional author metadata and draft CC BY 4.0 and MIT terms.
 - Regenerated both PDFs, inspected all pages and checked title and author metadata.
 - Recorded final author and rights-holder approvals as outstanding.
+
+## Proposed sole-authorship revision
+
+- Separate MFDE authorship from wider ABYSS contributions.
+- Rebuild manuscript and supplementary PDF with NAKAO as proposed sole author.
+- Update citation and draft deposit metadata; preserve mathematical claims and code.
+- Keep release and license grants pending confirmation of revised authorship and rights.
