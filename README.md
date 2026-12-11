@@ -27,7 +27,7 @@ Research on the mathematical limits of identifying latent distributions through 
 
 **Version:** 1.0.0
 
-**Status:** Preprint under author review.
+**Status:** Author-approved preprint; not peer reviewed.
 
 ## Mathematical Verification
 
@@ -35,7 +35,7 @@ The project combines ordinary mathematical proofs, computational verification, a
 
 ## Contributors
 
-Project ABYSS is a collaboration between Shunsuke NAKAO and Ryotaro HATANAKA. MFDE is led by NAKAO, with proposed sole authorship. HATANAKA leads separate geometric-inference research including Jacobi/Gegenbauer reproducing-kernel applications and neighborhood structure. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the distinction between project contributions and manuscript authorship. The revised attribution awaits confirmation before public release.
+Project ABYSS is a collaboration between Shunsuke NAKAO and Ryotaro HATANAKA. MFDE is led by NAKAO, as sole author. HATANAKA leads separate geometric-inference research including Jacobi/Gegenbauer reproducing-kernel applications and neighborhood structure. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the distinction between project contributions and manuscript authorship.
 
 ## Research Integrity
 
@@ -45,4 +45,4 @@ The manuscripts have not yet undergone formal human peer review.
 
 ## License
 
-Pending author approval.
+The MFDE paper, supplement and original research prose are licensed under [CC BY 4.0](MFDE/LICENSE-PAPER); original Python and Lean code within the author's licensing authority is licensed under [MIT](MFDE/LICENSE-CODE). Third-party materials and separate ABYSS research retain their existing rights.

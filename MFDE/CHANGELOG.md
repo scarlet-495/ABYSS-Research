@@ -20,3 +20,10 @@
 - Rebuild manuscript and supplementary PDF with NAKAO as proposed sole author.
 - Update citation and draft deposit metadata; preserve mathematical claims and code.
 - Keep release and license grants pending confirmation of revised authorship and rights.
+
+## Author-approved v1.0.0 preparation · 2026-12-12
+
+- Record approval of sole authorship and project attribution; activate the approved license terms within the author's authority.
+- Update citation, disclosure and release documentation; rebuild both PDFs with final preprint status.
+- Preserve mathematical content, references, executable examples and Lean sources.
+- Recompute the payload manifest and rerun both finite suites.

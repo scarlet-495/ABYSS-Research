@@ -3,7 +3,7 @@
   "resource_type": "Publication / Preprint",
   "version": "1.0.0",
   "language": "English",
-  "description": "Two-world binary testing with weak, adaptively selected, overlapping latent-variable queries. The article gives a fixed-type uniform cost theorem and a diamond-block obstruction across types. The accompanying code supplies selected exact checks and partial formalization. Preprint for author review.",
+  "description": "Two-world binary testing with weak, adaptively selected, overlapping latent-variable queries. The article gives a fixed-type uniform cost theorem and a diamond-block obstruction across types. The accompanying code supplies selected exact checks and partial formalization. Author-approved preprint; not peer reviewed.",
   "keywords": [
     "hypothesis testing",
     "latent variables",
@@ -17,8 +17,8 @@
       "affiliation": "Independent Researcher"
     }
   ],
-  "rights": null,
+  "rights": "CC BY 4.0 (paper and research prose); MIT (original Python and Lean code), within the author's licensing authority.",
   "publication_date": null,
   "related_identifiers": [],
-  "draft_note": "Proposed sole authorship, contributor attribution, rights and publication date await approval. Proposed paper license: CC BY 4.0. No DOI assigned. This is a worksheet, not a deposit payload."
+  "draft_note": "Author-approved metadata. Publication date remains unset until actual publication. No DOI assigned. This is a worksheet, not a deposit payload."
 }

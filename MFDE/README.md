@@ -1,6 +1,6 @@
 # MFDE-Adaptive-Complexity
 
-**Version 1.0.0 · preprint candidate for author review · not peer reviewed**
+**Version 1.0.0 · author-approved preprint · not peer reviewed**
 
 When does reusing the same hidden point make a weak observation informative? This repository studies two known laws for iid latent points, accessed through noisy binary answers. A motif is a legal finite set of queries. The expectation of its response product reveals its latent contraction multiplied by a power of the common signal.
 
@@ -17,7 +17,7 @@ Each ordered tuple consists of distinct sites and is used at most once. A site p
 
 ## Run the finite examples
 
-From the extracted repository root, run:
+From the MFDE directory, run:
 
     python -B verification/check.py
 
@@ -25,14 +25,9 @@ Python 3.11 or later suffices. The command checks the package fingerprints and c
 
 The supplement treats the growth of participation for two specified kernels, a finite-budget adaptive advantage, effective identification for full finite catalogues, and a conditional transfer to geometric edge experiments. The full phase diagram, general growing-cap exponent separation, optimal cross-type information scale, relationship of quantitative generator length to distinguishing length, a concrete geometric application, complete formalization and priority remain open.
 
-Author and license fields await approval. The citation file and release text are working metadata for the candidate.
+## Authorship and license
 
-## Final author review
+See [AUTHORS.md](AUTHORS.md) for the sole author and MFDE-specific contribution record, and [project contributions](../CONTRIBUTORS.md) for separate ABYSS research streams.
+CC BY 4.0 covers the original paper, supplement and research prose; MIT covers original Python and Lean code, in each case within the author's licensing authority. See [paper terms](LICENSE-PAPER) and [code terms](LICENSE-CODE). Third-party materials and dependencies retain their existing terms.
 
-See [AUTHORS.md](AUTHORS.md) for the proposed sole author and MFDE-specific contribution record. See [project contributions](../CONTRIBUTORS.md) for the separate ABYSS research streams.
-Proposed CC BY 4.0 covers the paper, supplement and original research prose.
-Proposed MIT covers original Python and Lean code within the rights holders' authority.
-See [paper terms](LICENSE-PAPER) and [code terms](LICENSE-CODE).
-Third-party material and dependencies retain their existing terms. Both grants await rights-holder approval.
-
-The author-review PDFs were rebuilt from the included LaTeX for the proposed sole-authorship revision. Final attribution, manuscript and permissions await approval.
+The author approved the manuscript and release terms on 12 December 2026. The preprint has not undergone human peer review. The release preparation does not imply complete formal verification or established priority.
