@@ -1,0 +1,35 @@
+{
+  "ordinary_proofs": "I–IV retained within the stated hypotheses",
+  "math_formal_status": "PARTIALLY FORMALIZED",
+  "lean_this_session": "not run; lean/lake unavailable",
+  "historical_modules_with_matching_sha256": 6,
+  "historical_axiom_inspections": 30,
+  "fresh_replay_against_handover": {
+    "Astra": "matched stored values",
+    "MFDE-28": "matched stored values",
+    "MFDE-27": "matched stored values",
+    "FINAL independent": "matched stored values"
+  },
+  "python_version": "3.12.16",
+  "fresh_release_examples": {
+    "shared_pair": {
+      "product_gap": "1/64",
+      "signal": "1/8"
+    },
+    "finite_type_inequalities": 6750,
+    "diamond": {
+      "edges": 9,
+      "sign_patterns": 512,
+      "m": 5,
+      "shortest_masks": 4,
+      "exact_energy": "1/68719476736"
+    },
+    "cover_trace_gaps": {
+      "6": 24,
+      "8": 32,
+      "10": 40,
+      "12": 48
+    }
+  },
+  "scope": "Finite checks only; read the proofs for the uniform and asymptotic claims."
+}

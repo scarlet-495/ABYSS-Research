@@ -1,0 +1,24 @@
+{
+  "cff-version": "1.2.0",
+  "message": "Author-review candidate. Author order is provisional. Obtain the approved citation before citing this version.",
+  "title": "Minimum Distinguishing Motifs and Uniform Bounds for Adaptive Weak-Signal Latent-Variable Queries",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "given-names": "Shunsuke",
+      "family-names": "NAKAO",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "given-names": "Ryotaro",
+      "family-names": "HATANAKA"
+    }
+  ],
+  "keywords": [
+    "adaptive hypothesis testing",
+    "latent variables",
+    "weak signals",
+    "polymer models",
+    "invariant theory"
+  ]
+}

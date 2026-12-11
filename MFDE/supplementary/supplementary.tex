@@ -1,0 +1,123 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=161mm,textheight=234mm,centering]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplement to Minimum Distinguishing Motifs and Uniform Bounds for Adaptive Weak-Signal Latent-Variable Queries},pdfauthor={Shunsuke NAKAO, Ryotaro HATANAKA},pdfsubject={Research preprint for author review}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\title[Supplementary material]{Supplement to Minimum Distinguishing Motifs and Uniform Bounds for Adaptive Weak-Signal Latent-Variable Queries}
+\author{Shunsuke NAKAO}
+\address{Independent Researcher}
+\author{Ryotaro HATANAKA}
+\date{Version 1.0.0 \enspace$\cdot$\enspace Preprint for author review \enspace$\cdot$\enspace 11 December 2026}
+\begin{document}
+\maketitle
+
+Theorem numbers I--IV refer to the main manuscript. The supplementary results are identified as BC-star, B6, C-times, D-plus, D-minus and E. They use the same two-sided error and hard-budget conventions as the main paper. Each section states its extra assumptions.
+
+\section{A derivation of the uniform disk from a standard criterion}
+Let \(u=B|z|\le1/(16d)\), and take \(u>0\) since the result at zero is immediate. Consider the incompatibility graph of connected sets \(S\) in the query intersection graph. Set the activity majorant \(R_S=u^{|S|}\) and \(K_S=(3/2)^{|S|}\) in Theorem 5.1 of Scott and Sokal \cite{scottsokal}, equivalently Theorem 3.1 of Sokal \cite{sokal}. The scaled radii satisfy \(K_SR_S\le3/32\). For a fixed graph vertex \(v\), the rooted count \((4d)^{k-1}\) gives
+\[
+ \sum_{S\ni v}K_SR_S\le \frac{3u/2}{1-6du}\le 12u/5 .
+\]
+Thus \(\sum_{S\ni v}-\log(1-K_SR_S)\le (32/29)(12u/5)<3u\). Every polymer incompatible with \(S\) hits one of at most \(d|S|\) closed-neighbourhood vertices. The log of the product required in the theorem is therefore at most \(3du|S|\le3|S|/16<\log K_S\). This gives nonvanishing in the closed activity polydisc. Setting to zero every activity containing \(v\) implements deletion of \(v\). The log-ratio estimate (5.3) gives absolute value at most \(3u\), so either ratio differs from one by at most \(e^{3u}-1\le3u/(1-3u)\le48u/13<4u\). The manuscript's direct proof reproduces these constants and also permits a direct estimate of the difference between two sets of activities.
+
+\section{Further distinctions between scales}
+For the growing-dimension double covers in Theorem IV, append a latent coordinate that is zero in world 0 and independent Bernoulli\((\epsilon)\) in world 1, with \(\epsilon=|z|^{m-1}\delta_m/(2\sqrt m)\). A unary query reading that coordinate distinguishes at size one. Any motif containing a unary query has contraction difference at most \(\epsilon\), since its product is zero in world 0 and bounded by the indicated Bernoulli variable in world 1. Hence none of its terms in \(\Gamma\) exceeds half of the binary length-\(m\) term. The block proof still applies at degree four because the original block uses binary queries only. This variant keeps the first distinguishing size equal to one, while the strongest individual motif still has length \(m\).
+
+\section{BC-star. One-site reading with growing participation cap}
+Set \(X_i=(U_i,1)\), \(|U_i|\le1\), and take the fixed trilinear kernel \(x_1y_2w_2\). Assume the full ordered catalogue. Write \(m\) for the first unequal moment of two fixed laws of \(U\) and \(\delta>0\) for its difference in absolute value. For \(0<|z|\le1/2\), \(D<m\) gives equivalence. For \(D\ge m\), the adaptive and nonadaptive optimal costs have the same order
+\[
+ |z|^{-2}\max\{1,(Dz^2)^{-(m-1)}\}\log(1/\eta)
+\]
+uniformly in \(D,z,\eta\), with lower constant depending on \(m\) and upper constant on \(m,\delta\).
+
+The fixed-depth binomial observations of Tian, Kong and Valiant \cite{tian} and the adaptive coin-mixture experiment of Lee and Valiant \cite{lee} are related models. Here the hypotheses are two specified laws and each physical site has a cap.
+
+Conditional on the policy seed, the path likelihood factors by the first site of each query, regardless of its two other sites. Each local posterior is the prior multiplied by \(\prod_{t}(1+z y_t U)\) and normalised, with the product over reads of that first site. When \(D<m\), all these factors have matching expectations, proving the equivalence claim.
+
+For the lower bound let \(M^i_j\) denote a site's posterior moment in world \(i\), and \(d_j=M^1_j-M^0_j\). After reading response \(Y\) at that site,
+\[
+ (M^i_j)'=M^i_j+z C^i_j(Y-zM^i_1),\qquad
+ C^i_j=\frac{M^i_{j+1}-M^i_jM^i_1}{1-z^2(M^i_1)^2}.
+\]
+The covariance bound and \(|z|\le1/2\) give \(|C^i_j|\le 4/3\) and
+\[
+ |C^1_j-C^0_j|\le \tfrac43(|d_{j+1}|+|d_j|)+\tfrac{20}{9}|d_1|.
+\]
+Here \(4/3\) controls the covariance numerator difference, and \(8/9\) bounds the inverse-denominator difference divided by \(|d_1|\). The squared coefficient norm is at most 9. Under world 0, split the increment of \(d_j\) into the martingale increment \(z(C^1_j-C^0_j)(Y-zM^0_1)\) and the drift \(-z^2 C^1_j d_1\). Include the seed at time zero, multiply updates of each physical site by its predictable selection indicator, and take increments zero after stopping. Let \(H_j=\E_0\sum_{t\ {\rm queried}}d_{a_t,j}(t-1)^2\) for chosen first sites \(a_t\). For \(j<m\) the initial differences are zero. The contribution of each site is bounded by \(D\) times its maximum squared difference. Doob's \(L^2\) inequality bounds the martingale maximum by four times the sum of conditional increment variances. Cauchy--Schwarz bounds the squared drift maximum by \(D z^4(4/3)^2\) times the sum of squared first-moment differences over that site's reads. Using \((x+y)^2\le2(x^2+y^2)\), summing over sites, and putting \(x=Dz^2\) gives
+\[
+ H_j\le72x(H_{j+1}+H_j+H_1)+4x^2H_1.
+\]
+For \(x\le1\), the maxima \(G_j=\max_{1\le\ell\le j}H_\ell\) satisfy \(G_j\le220xG_{j+1}\) for \(j<m\). Since \(G_m\le4Q\), and \(H_1\le4Q\) also holds directly, the per-step Bernoulli relative entropy bound yields total divergence at most
+\[
+ (16/3)Q z^2\min\{1,(220Dz^2)^{m-1}\}.
+\]
+The binary-testing inequality gives the claimed lower bound, including \(m=1\).
+
+For the upper bound use independent blocks of \(n=\min(D,\max(m,\lceil |z|^{-2}\rceil))\) reads each. A block uses one first site, with two new sites for each response. Use the mean of all products on \(m\)-subsets of the reads. Its two-world mean gap is \(|z|^m\delta\). For two uniform independent \(m\)-subsets with intersection size \(J\), the product mean conditional on \(U\) and \(J\) is \((zU)^{2m-2J}\), and \(\E \binom{J}{j}=\binom{m}{j}(m)_j/(n)_j\le \binom{m}{j}(m/n)^j\) by counting the \(j\)-subsets of the first mask contained in the second (falling factorials). Expanding \((1+(|z|^{-2}-1))^J\) and averaging gives the bound below. Consequently the block second moment is at most \((z^2+m/n)^m\). The midpoint test from \(\lceil32\delta^{-2}(1+m/(nz^2))^m\rceil\) independent blocks has each error at most \(1/8\) by Chebyshev. Majority voting of independent tests adds a factor of order \(\log(1/\eta)\) by Hoeffding \cite{hoeffding}. If \(D<|z|^{-2}\) then \(n=D\), and if \(D\ge |z|^{-2}\) then \(n=O_m(|z|^{-2})\), \(nz^2\ge1\). These give the stated order including the integer ceilings. For every \(m\), the even and odd parts of the binomial finite difference on \(\{-1+2j/m:0\le j\le m\}\), each normalised to a probability law, match through \(m-1\) and have gap \(2m!/m^m\) at order \(m\).
+
+\section{B6. An exact finite-budget separation}
+For B6 let world 0 be constant \((1,0,1)\) and world 1 constant \((0,1,1)\). Allow two trilinear kernels reading respectively the first and second coordinates of the first site times the third coordinates of the two auxiliary sites. All three sites are fresh, \(D=1\), \(z=1/2\). The positive rates are \((3/4,1/2)\) for action \(A\) and \((1/2,3/4)\) for \(B\). For any policy and terminal test with a fixed budget, exchange worlds and actions and use a fair seed to mix the two procedures. This equalises their error probabilities while preserving average error. Consequently minimax error equals Bayes error for the uniform prior. Stopped policies can pad with ignored fresh observations.
+
+For positive and negative counts \(a,b,c,d\) of the two actions, the Bayes leaf weight before multiplication by \(1/2\) is
+\[
+ \min\{(3/4)^a(1/4)^b(1/2)^{c+d},
+        (3/4)^c(1/4)^d(1/2)^{a+b}\}.
+\]
+On an interior node take the minimum of the sum of the two \(A\) children and the sum of the two \(B\) children. This computes the optimal value by backward induction over the finite binary tree. Under a fixed plan, sum the leaf weights with binomial multiplicities from the two positive counts, then minimise over the number of \(A\) actions. With common denominator \(2\cdot4^Q\), the numerator pairs (adaptive, nonadaptive) are \((547,552),(2028,2052),(7579,7703)\) for \(Q=5,6,7\). The recurrence and comparisons are checked by exact arithmetic and a Lean certificate. At error \(1/4\) the smallest budgets are six and seven. For the same fixed pair as \(z\) tends to zero, the two weak-signal exponents are both two. Proposition 1 of \cite{nitinawarat} treats the fixed-sample error exponent in this memoryless setting.
+
+In particular \(507/2048<1/4<513/2048\) at budget six. The adaptive optimum at five is \(547/2048>1/4\); the fixed-plan optimum at seven is \(7703/32768<1/4\). Monotonicity under padding excludes all smaller budgets on each side.
+
+\section{C-times. A trilinear counterexample for the growing-degree formula}
+Take the full catalogue of ordered triples of distinct scalar sites, with zero sites in world 0 and iid fair signs in world 1, and query \(K(x,y,w)=xyw\). At \(D=1\) the worlds coincide on every history. At \(D\ge2\) the first gap is \(m=2\), \(\delta=1\). On a prefix, the coefficient of order two in the two-world deletion-ratio difference is the signed sum of two-query contractions using the final query. This follows from the constant term one in each denominator and cancellation of lower orders and of terms excluding the final query. A pair contributes only if its supports are identical, since all other pairs have an odd-multiplicity site. There are at most \(3!-1=5\) old orders of that support distinct from the final one. The remaining Taylor tail, from the uniform radius \(\rho=(16d)^{-1}\) and ratio-difference bound \(8\rho\) on the circle, is at most \(16(16d)^2|z|^3\) for \(|z|\le\rho/2\). Thus when \(D\ge2\), \(D^2|z|\le M\) for a fixed \(M\), and \(|z|\le\rho/2\), the ratio difference is at most \((5+36864M)|z|^2\) uniformly over histories, since \(d=3D-2\le3D\). The main testing lemma gives a lower bound of order \(|z|^{-4}\log(1/\eta)\). Independent repetition of two different orders on the same three sites attains this order. For \(D=\max(2,\lfloor |z|^{-1/3}\rfloor)\) this refutes the extension of the one-site formula to arbitrary trilinear kernels, since that formula predicts order \(|z|^{-11/3}\log(1/\eta)\). The full growing-degree phase diagram remains open.
+
+\section{Effective distinguishing length for the full catalogue}
+\begin{proposition}[D+]\label{prop:length}
+Fix latent dimension \(p\), a finite catalogue of real multilinear tensors, and a participation cap \(D\). Allow all ordered configurations of distinct sites with no repeated ordered tuple, and suppose the first \(D\) moments exist. If any contraction differs then one of a computably bounded length differs. For \(D\ge2\) with maximum nonunary arity \(R\ge2\), let \(u\) count unary labels and write
+\[
+ N=p+\sum_{j:r_j\ge2}p^{r_j}+\sum_{h=1}^{D}p^h+
+                  u\sum_{h=0}^{D-1}p^h,\qquad A_0=\max(1,D,pR).
+\]
+One bound is \(L=(1+4pR)b_0\), where
+\[
+ b_0=\left\lceil\max\{2,\tfrac38 N(p+1)^2 A_0^{2p^2}\}\right\rceil.
+\]
+For \(D=1\) or a unary-only catalogue a single query suffices if any does. For \(D=0\) there are no queries.
+\end{proposition}
+\begin{proof}
+Represent a legal contraction as a bipartite tensor network. Nonunary queries carry dual tensors. A site of degree \(h\) carries \(M_h\), its \(h\)-th moment tensor. If a unary label \(u'\) is queried there, absorb it to give a point tensor \(u'\mathbin{\lrcorner}M_{h+1}\) at degree \(h\le D-1\). At most one unary query is legal at a site, because ordered tuples cannot be repeated. Degree zero terms of this latter kind are scalars.
+
+Complexify the direct sum of all these types of tensors and add a standard vector representation evaluated at zero. The sum has dimension \(N\). The group \(\mathrm{GL}_p\) acts on point tensors by covariant slots and on query tensors by dual slots. It is reductive and the standard summand makes the action faithful. Use coordinates \((X,\lambda)\) in an ambient affine space of dimension \(p^2+1\) and equation \(\lambda\det X=1\) of degree \(p+1\). Its group dimension is \(p^2\) and the inverse entries \(\lambda\,\mathrm{adj}(X)\) have degree at most \(p\). The action matrix entries have degree at most \(A_0\). Derksen's Proposition 1.2 bounds the nullcone degree by \((p+1)A_0^{p^2}\), and his Theorem 1.1 bounds the homogeneous generator degrees by \(b_0\) (the dimension of the invariant ring there is at most \(N\)) \cite{derksen}. Each multihomogeneous component of the invariant space is spanned by complete pairings of slots, by Cai and Young's Theorem 18 and its polarization proof \cite{caiyoung}. A scalar counts as one tensor occurrence with no slots. A term involving the added standard vector evaluates to zero. If any legal contraction differs, some generator differs, so at least one complete pairing of at most \(b_0\) tensor occurrences differs. This network can contain unwanted repeated slots or tuples.
+
+To legalise it, use second-moment whitening separately in each world. With \(S=\E XX^{\mathsf T}\), the point lies in \(U=\operatorname{im}S\) almost surely. Write \(Y=S^{+1/2}X\), where \(+\) is the pseudoinverse, and pull kernels back along \(X=S^{1/2}Y\). All contractions are preserved in this representation and \(\E YY^{\mathsf T}=I_U\). Rank zero causes no difficulty, since all positive-order moments and the positive-arity pulled kernels then vanish. The algebraic reduction above may be applied to these two whitened tuples after zero padding to \(p\).
+
+Flatten a nonunary kernel \(F\) along its slot \(i\). Two copies joined on all their other slots through distinct fresh degree-two sites implement \(H_i=F_{(i)}F_{(i)}^{\mathsf T}\) on their exterior slots \(i\), by the identity second moment on \(U\). Chaining \(j\) such pairs implements \(H_i^j\). Let \(\Lambda_i\) be the union of positive eigenvalues of this matrix across the two worlds for that label and slot, at most \(2p\). The polynomial
+\[
+ P_i(t)=1-\prod_{\lambda\in\Lambda_i}(1-t/\lambda)
+\]
+has zero constant term, equals one on every positive eigenvalue, and is the identity on the image of each \(H_i\) when evaluated on the matrix. This image equals the column space of the slot flattening. The polynomial and coefficients are common to the worlds. If both matrices vanish for the slot, the tensor is zero in both worlds, so a differing network uses no such occurrence. If only one vanishes the same polynomial still works.
+
+Insert \(P_i(H_i)\) on every wire into a nonunary occurrence. It preserves that tensor, by applying the slot identities, which commute on different slots. Expand the powers with their common coefficients. Each wire with power \(j\) has \(2j\) new nonunary queries and \(j(r_i-1)+(j-1)+1=jr_i\) fresh sites, with \(r_i\) the arity of its kernel. The old site is one exterior end, and the original nonunary tensor uses the other end at a new site. The two halves differ at their exterior slot, and each pair has at least one dedicated internal site since its arity is at least two. Different pairs and different original queries have distinct ordered tuples. Each new site has degree two, and each old site's degree is preserved including its absorbed unary query, which is restored on that site. All realised tuples have distinct sites within the tuple. This is a chain replacement of the kind used as a connector in graph algebras \cite{lovasz-szegedy}, with the construction here preserving the query restrictions.
+
+The number of original nonunary queries plus restored unary queries is at most \(b_0\): each contributes either one original nonunary occurrence or one distinct absorbed site occurrence. There are at most \(Rb_0\) wires and at most \(4p\) additional queries per wire. Since the linear combination is common, one legal term differs, with at most \(L\) queries. A differing component suffices by factorization. With algebraic input moments and tensors, finite enumeration up to \(L\) and exact contraction comparison terminates. Restrict the enumeration at each size \(q\) to \(Rq\) possible site labels; every configuration has such a relabelling. This is an evaluated distinction statement. The spectral coefficients can be arbitrarily large and give no bound on the generating size of the formal difference ideal of Theorem III.
+\end{proof}
+
+\subsection*{D-minus. A varying legal family} There is no uniform bound across arbitrary legal families with the same dimension, arity and degree. Use scalar \(K(x,y)=xy\), with a constant zero law versus fair signs, and the family of subgraphs of disjoint copies of an oriented \(n\)-cycle with all relabellings. This family has degree at most two. Every nonempty configuration with fewer than \(n\) queries has a degree-one vertex in some component, so the product expectation in both worlds is zero. The full cycle has gap one. Its first distinguishing size is \(n\), which can be arbitrarily large.
+
+\section{E. Conditional bridge to geometric edge experiments}
+Let each world supply iid latent points and conditionally independent undirected edges, each previously unseen edge queried at most once. Suppose the edge kernel \(W_i\) in the channel \((1+zW_i)/2\) has the representation \(W_i(\xi,\xi')=K(\phi_i(\xi),\phi_i(\xi'))\) almost surely for a shared known bilinear form \(K\), with the model bounds and the same degree and budget. Couple the latent points by the feature map and use the same independent randomness for edge draws. Every policy's transcript is then equal under the two representations within each world. Such a reduction also works with two finite-rank symmetric representations by a direct sum and block-diagonal form. Query order conventions must forbid a second draw of the same undirected edge.
+
+For a uniformly bounded approximation error \(\epsilon\) in both kernels, at an agreed prefix the next conditional Bernoulli draws given the common latents can be coupled with mismatch probability at most \(|z|\epsilon/2\). This gives transcript TV at most \(\min(1,Q|z|\epsilon/2)\) for hard budget \(Q\). If both probabilities lie in \([a,1-a]\), with \(a>0\), disclose the joint latent variables and seed, use the conditional KL bound and apply data processing and Pinsker. The resulting TV bound is \(|z|\epsilon\sqrt{Q/(8a(1-a))}\). The bounds transfer either world's testing errors with additive slack equal to its TV bound. Thus for a lower bound, performance in the original experiment implies performance in the approximating one with relaxed error. Neither finite rank nor uniform approximation for the actual geometric models is assumed here. Fixed vertex sets, deterministic threshold edges, or graph-level side information need their own comparison.
+
+For example, for fixed error and \(Q=O(|z|^{-2m})\), a uniform approximation \(\epsilon=o(|z|^{m-1})\) makes the interior total-variation bound vanish. Any rank-dependent constants in the approximating problem must still be controlled. General graph-limit uniqueness from all simple-graph moments \cite{borgs} concerns another observation regime.
+
+\bibliographystyle{amsplain}
+\bibliography{../paper/references}
+\end{document}

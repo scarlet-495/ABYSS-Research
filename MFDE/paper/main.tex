@@ -1,0 +1,287 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=161mm,textheight=234mm,centering]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Minimum Distinguishing Motifs and Uniform Bounds for Adaptive Weak-Signal Latent-Variable Queries},pdfauthor={Shunsuke NAKAO, Ryotaro HATANAKA},pdfsubject={Research preprint for author review}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Roman{theorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Ber}{\operatorname{Bern}}
+\newcommand{\Bnd}{\{-1,1\}}
+\title[Adaptive weak-signal queries]{Minimum Distinguishing Motifs and Uniform Bounds for Adaptive Weak-Signal Latent-Variable Queries}
+\author{Shunsuke NAKAO}
+\address{Independent Researcher}
+\author{Ryotaro HATANAKA}
+\date{Version 1.0.0 \enspace$\cdot$\enspace Preprint for author review \enspace$\cdot$\enspace 11 December 2026}
+\subjclass[2020]{62C20, 62L05, 82B20}
+\keywords{Adaptive hypothesis testing, latent variables, moment matching, polymer expansion}
+\begin{document}
+\begin{abstract}
+We consider binary queries of independent latent points, allowing shared points across queries and past responses to determine the next query. Under a bounded participation degree and a hard query budget, the smallest legal motif with a different latent contraction determines the weak-signal exponent for two fixed laws. If its size is \(m\), the optimal cost at error \(\eta\) has order \(|z|^{-2m}\log(1/\eta)\). Comparison of polymer deletion ratios yields two weighted bounds uniformly over adaptive histories. For a fixed finite model type, a bounded-coordinate representation and a finite polynomial ideal give a sharp uniform law in terms of the largest contraction gap adjusted for signal and query cost. Across model types, diamond blocks collect exponentially many distinguishing terms and refute the corresponding universal lower bound.
+\end{abstract}
+\maketitle
+
+\section{Introduction and related work}\label{sec:intro}
+When each weak-signal observation uses fresh latent variables, a likelihood expansion often identifies the first informative order. In our setting a query can reuse a latent point, so a previous response can change the next response law. We ask whether arbitrary legal reuse and adaptive selection can change the weak-signal exponent, and how the answer depends on the distance between the latent laws.
+
+Balanov, Bendory and Edidin study independent samples in weak-signal latent-variable models \cite{balanov}. For a fixed minimum distinguishing motif repeated on independent copies, their Proposition 2.5 gives the same divergence exponent. Take a two-element parameter set with trivial compact group, and use the uniform reference law on the finite response alphabet. The distinct motif laws for small nonzero signal ensure that the parameter orbits are singletons. The density is polynomial and hence analytic in every \(L^p\). Its first different coefficient is the full Walsh character multiplied by the contraction gap. The inverse density differs from 1 by \(O(|z|)\) uniformly, giving inverse-likelihood regularity. Their Theorems 2.8--2.9 explain the importance of separation in uniform lower bounds. Bandeira et al.\ develop related degree laws for invariant moments under Gaussian group actions \cite{bandeira}. For dependent queries, we bound the next-response divergence for every feasible history with a constant independent of its length. This step gives the same exponent as independent motif repetition for fixed worlds.
+
+The combinatorial estimates use the classical hard-core polymer expansion and method of deletion ratios \cite{sokal,scottsokal}. The supplement derives the same disk and ratio constants from Scott and Sokal's Theorem 5.1. We give a direct proof and use it to track changes in polymer weights between worlds. Controlled sensing gives optimal fixed-sample binary exponents under conditionally memoryless action laws \cite{nitinawarat}. Holant rigidity deals with all compatible contraction grids for suitable real tensor signatures \cite{young}. Planted factor graph thresholds and information percolation give comparison points under their respective graph-generation and channel assumptions \cite{mossel,abbe}. Section~\ref{sec:discussion} states the remaining comparison questions.
+
+A two-query example isolates the difficulty. Take the bilinear kernel \(K(x,y)=xy\). In one world all sites are zero; in the other they are independent fair signs. A single answer is a fair sign in either world. Ask \((i,j)\) and \((j,i)\) with independent channel noise: the product of the two answers has expectation zero in the first world and \(z^2\) in the second. Repeating that pair on fresh sites costs order \(|z|^{-4}\) at constant error. The question in Theorem I is whether a policy can learn faster by choosing its next sites after seeing the preceding signs.
+
+Theorems I and II turn a bound on each next-response probability into a bound on the entire experiment. Theorem III controls all motif sizes simultaneously on each fixed finite type. Theorem IV explains the type dependence by placing exponentially many observable cycle products in one legal design. All upper bounds in I--III are attained by fixed designs. Query complexity counts observations; it does not charge computational work to identify a useful motif for two known laws.
+
+\section{Adaptive latent-variable query model}\label{sec:model}
+Let \(X=(X_i)_{i\in\mathbb N}\) have iid entries with one of two known Borel laws \(\mu,\nu\) on \(\mathbb R^p\). A query label \(e\) specifies an ordered tuple of distinct sites, of length \(a(e)\in\{1,\ldots,r\}\), and its prescribed multilinear kernel \(K_e\). The admissible collection is countable, and the labels and kernels are the same in both worlds. A fixed kernel for each ordered tuple is a special case. All kernels satisfy \(|K_e|\le B\) almost surely in both worlds, for a fixed \(B>0\). A fresh conditionally independent channel draw is used for each query, with
+\[
+ \PP(Y_e=s\mid X,e)=\tfrac12(1+s zK_e(X)),\qquad s\in\Bnd.
+\]
+Here the displayed kernel defines the draw after the policy has chosen \(e\). One construction uses a new independent uniform variable at each step, independent of \(X\) and of the policy seed. The real parameter \(z\) is known, is common to both worlds, and satisfies \(|z|B\le1\).
+
+A legal finite configuration uses each ordered tuple at most once, even when several catalogue labels have that arity, has each site in at most \(D\) queries, and can obey additional design constraints shared by the worlds. Every subconfiguration is legal. We also assume that for each legal finite configuration and each finite \(N\), \(N\) copies with the same kernels can be placed on disjoint fresh sites whose full union is legal. A policy may use an external seed independent of the latent samples and channel draws, with the same law in both worlds. Given the seed, at each step it chooses a legal extension or stops as a measurable function of its past responses and actions. Its terminal test may also use the seed. A hard budget \(Q\) limits the number of actual queries on every path. Write \(Q^*(z,\eta)\) for the least such integer admitting both errors at most \(\eta\), with \(+\infty\) if no finite budget suffices, and take \(0<\eta\le1/4\). Here and below logarithms are natural. Algorithms may use the two known laws. Write \(Q_{\mathrm{na}}\) for the corresponding cost when all queries are planned before any response is seen. Ignoring responses is allowed.
+
+For a legal configuration \(F\), let \(G_F\) be the simple graph with vertices the query instances and an edge if the queries share a site. Set \(T_a(F)=\E_a\prod_{e\in F}K_e(X)\) for \(a=\mu,\nu\), with \(T_a(\varnothing)=1\). A nonempty motif is a legal configuration. We call it connected if \(G_F\) is connected. There is an integer \(d\ge1\) bounding \(1+\Delta(G_F)\) for every nonempty legal \(F\). One can use \(d=1+r(D-1)\), since at each site in a query there are at most \(D-1\) other queries using that site.
+
+\section{Observational equivalence and distinguishing motifs}\label{sec:equivalence}
+\begin{lemma}[Path likelihood]\label{lem:path}
+Fix a seed and a consistent response prefix \(y=(y_1,\ldots,y_j)\), with realised queries \(F\). Its conditional mass given the seed is \(2^{-j}Z_{a,F,y}(z)\), where
+\begin{equation}\label{eq:likelihood}
+ Z_{a,F,y}(z)=\E_a\prod_{i=1}^{j}(1+z y_i K_{e_i}(X))
+ =\sum_{S\subseteq F} z^{|S|}T_a(S)\prod_{e_i\in S}y_i.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Conditional on the seed and all latent points, the query at each node of the specified path is determined before the next channel draw. Multiplying the channel probabilities gives the first formula after integrating over \(X\). Inconsistent path labels have zero mass in both worlds. Expanding the finite product gives the second formula, including every prefix at which the policy may stop. This calculation evaluates a fixed list at a consistent path. The conditional law given only the selected list can instead depend on which responses led to that selection.
+\end{proof}
+
+\begin{proposition}[Equivalence and first distinguishing size]\label{prop:equiv}
+For real \(z\) with \(0<|z|B\le1\), all finite-budget transcript laws coincide if and only if \(T_\mu(F)=T_\nu(F)\) for every legal connected motif. If any motif distinguishes, a smallest one can be chosen connected.
+\end{proposition}
+\begin{proof}
+Connected components share no sites, so contractions factor over them by independence. Each factor is legal by closure under subconfigurations. This proves that equality for all connected motifs extends to all motifs, and that a nonzero difference at size \(k\) requires a differing connected component of size at most \(k\). Equation~\eqref{eq:likelihood} then gives pathwise equality, which persists upon integrating the common seed and applying the terminal decision. Conversely, run any fixed legal motif and multiply all its responses. The expectation of this product is \(z^{|F|}T_a(F)\) by conditional independence. At \(z=0\), all responses are fair in either world. In any case of exact equivalence, the two test errors sum to one.
+\end{proof}
+
+\section{Uniform polymer and deletion-ratio estimates}\label{sec:polymer}
+For a realised configuration and signs, write \(H\) for an induced subgraph of its intersection graph. For each nonempty connected vertex set \(S\) let
+\[
+  w_a(S;z)=z^{|S|}T_a(S)\prod_{e_i\in S}y_i .
+\]
+Two such sets are compatible if they are disjoint with no joining edge. Grouping the terms in \eqref{eq:likelihood} by the connected components of the selected vertex set gives a sum \(Z_{a,H}\) over families of pairwise compatible polymers of the products of their weights. The empty family contributes 1. Write \(N_H[S]\) for the closed neighbourhood of \(S\) in \(H\). At a vertex \(v\) a family either avoids \(v\) or contains a unique polymer containing \(v\). Thus, suppressing \(a,z\),
+\begin{equation}\label{eq:delete}
+ Z_H=Z_{H-v}+\sum_{S\ni v}w(S)Z_{H-N_H[S]},\qquad
+ R_{H,v}=Z_H/Z_{H-v},
+\end{equation}
+with the sum over connected \(S\subseteq H\). The coefficients and induced subgraphs inherit the original signs and kernels.
+
+\begin{lemma}[Rooted sets and inverse products]\label{lem:count}
+At most \((4d)^{k-1}\) connected \(k\)-sets contain a prescribed root. If the proper induced subgraphs have nonzero deletion ratios within \(a_0=1/(2d)\) of 1, then
+\[
+ \left|\frac{Z_{H-N_H[S]}}{Z_{H-v}}\right|\le 2^{|S|}.
+\]
+\end{lemma}
+\begin{proof}
+Choose a deterministic rooted spanning tree of each connected set and order the children by a fixed ordering of the neighbours. Its plane tree shape is encoded by the \(2(k-1)\) up and down steps of its contour. Each edge records the chosen neighbour index, with at most \(d\) possibilities. A shape and these indices reconstruct the vertex set, proving the count. The quotient in the second claim is a product of inverse ratios along successive deletions from \(H-v\); both the numerator and denominator are nonzero by the smaller-graph assumption and the empty-graph value. At most \(d|S|\) vertices are deleted. Since \((1-a_0)^d\ge1-da_0=1/2\), the inverse product has the desired bound.
+\end{proof}
+
+\begin{lemma}[A uniform disk]\label{lem:disk}
+For \(\rho=(16Bd)^{-1}\), every \(Z_{a,H}\) is nonzero on \(|z|\le\rho\), and \(|R_{a,H,v}-1|\le4B|z|\) there.
+\end{lemma}
+\begin{proof}
+Use simultaneous induction on \(|H|\), starting with \(Z_\varnothing=1\). The induction bound on smaller ratios implies the assumption in Lemma~\ref{lem:count}. Put \(x=B|z|\). Divide \eqref{eq:delete} by \(Z_{H-v}\), bound \(|w(S)|\le x^{|S|}\), and apply the two estimates to obtain
+\[
+ |R_{H,v}-1|\le \frac{2x}{1-8dx}\le4x\le\frac{1}{4d}<a_0.
+\]
+This gives nonzero \(R_{H,v}\) and hence nonzero \(Z_H\). Each finite-graph ratio is holomorphic in a neighbourhood of the closed disk since its denominator is a polynomial with no zero on the disk.
+\end{proof}
+
+\begin{lemma}[Predictive probabilities and testing]\label{lem:testing}
+At a consistent prefix with strictly interior channel, the next positive response probability in world \(a\) is \(R_{a,H,v}(z)/2\), where \(v\) is the next query and its sign is fixed to \(+1\) in the numerator. If the two conditional rates lie in \([1/4,3/4]\) and differ by at most \(b\) on all feasible paths, then any policy of hard budget \(Q\) has joint seed-and-transcript divergence at most \((16/3)Qb^2\). If both test errors are at most \(\eta\), this divergence is at least \(\tfrac14\log(1/\eta)\).
+\end{lemma}
+\begin{proof}
+Divide the prefix-with-positive-child mass by the prefix mass in Lemma~\ref{lem:path}. The parent mass is positive by the interior channel, and the parent graph is \(H-v\) with the same signs. On a stopped branch, pad the analysis to length \(Q\) with independent fair symbols, keeping the decision unchanged. These symbols are auxiliary variables and consume no queries. For all consistent real prefixes the rates are mixtures of \((1+zK_e)/2\). Thus they lie in the stated interval whenever \(|z|B\le1/2\), as in every subsequent main bound.
+
+For \(p,q\in[1/4,3/4]\), the inequality \(\log u\le u-1\) gives \(\KL(\Ber(p)\Vert\Ber(q))\le (p-q)^2/[q(1-q)]\le(16/3)(p-q)^2\). For each seed, the finite binary tree chain rule follows by taking the logarithm of the product of predictive probabilities and averaging. Stopped nodes have zero divergence. The laws of seed and padded list have the explicit path masses as densities with respect to the common seed law times counting measure, so integration over the seed gives their joint divergence. The actual history and decision are measurable functions of the seed and the padded list. Data processing bounds the divergence of seed and actual transcript above by that of seed and padded list, and below by that of the decision. The decision divergence is at least \(d_{\rm bin}(1-\eta\Vert\eta)\), since the binary divergence increases in its first rate and decreases in its second whenever the first exceeds the second. The resulting lower bound is \((1-2\eta)\log((1-\eta)/\eta)\ge \tfrac14\log(1/\eta)\), since \(1-2\eta\ge1/2\) and \(1-\eta\ge\sqrt{\eta}\).
+\end{proof}
+
+\begin{lemma}[Legal repetition]\label{lem:repetition}
+A motif of size \(k\) with nonzero response-product gap \(g_F=|z|^k|T_\mu(F)-T_\nu(F)|\) admits a test of cost at most \(11k g_F^{-2}\log(1/\eta)\).
+\end{lemma}
+\begin{proof}
+Place \(N\) independent copies on distinct fresh sites in one legal configuration. In each copy the product of the responses is in \(\Bnd\) and has the required mean. Test at the midpoint of the two means, using the known ordering. Hoeffding's inequality \cite{hoeffding} gives each error at most \(\exp(-Ng_F^2/8)\). Choose \(N=\lceil 8g_F^{-2}\log(1/\eta)\rceil\). Since \(g_F\le2\) and \(\log(1/\eta)\ge\log4\), the rounding adds at most \((4/\log4)g_F^{-2}\log(1/\eta)\) copies.
+\end{proof}
+
+\section{Sharp weak-signal complexity for fixed worlds}\label{sec:fixed}
+\begin{theorem}[Fixed-world exponent]\label{thm:fixed}
+Assume the model of Section~\ref{sec:model}. Let \(m\) be the first size of a distinguishing motif and \(\delta=\sup_{|F|=m,\ F\ {\rm connected}}|T_\mu(F)-T_\nu(F)|>0\). For \(0<|z|\le\rho/2\) and \(0<\eta\le1/4\),
+\[
+ \frac{3}{4096 B^2\rho^{\,2-2m}}|z|^{-2m}\log(1/\eta)
+ \ \le Q^*(z,\eta)\le\
+ 44m\delta^{-2}|z|^{-2m}\log(1/\eta).
+\]
+If no motif distinguishes, the worlds are observationally equivalent and \(Q^*=+\infty\).
+\end{theorem}
+\begin{proof}
+For every feasible history and both of its parent and child graphs, the coefficients of the two expansions below degree \(m\) agree by legality of every selected subset. The denominator in each ratio has constant term 1. The recursion for coefficients of a formal power-series quotient therefore shows that the two ratios also agree below degree \(m\). On the circle of radius \(\rho\) their difference has modulus at most \(8B\rho\) by Lemma~\ref{lem:disk}. Cauchy's estimate bounds its degree \(k\) coefficient by \(8B\rho^{1-k}\) for \(k\ge m\). Summing the geometric tail at \(|z|\le\rho/2\) bounds the ratio difference by \(16B\rho^{1-m}|z|^m\). Lemma~\ref{lem:testing}, with half of this as the rate gap, gives the lower bound uniformly over all legal policies. For the upper bound take a legal motif with gap at least \(\delta/2\), possible by the definition of supremum, and use Lemma~\ref{lem:repetition}. Equation~\eqref{eq:likelihood} and Proposition~\ref{prop:equiv} cover absence of a distinguishing motif.
+\end{proof}
+
+\section{Uniform bounds for nearby worlds}\label{sec:uniform}
+For each \(k\ge1\), let \(\Delta_k\) be the supremum of the absolute contraction differences of all connected legal \(k\)-motifs, with value zero when none exists. Define
+\begin{equation}\label{eq:scales}
+ S_d(z)=\sum_{k\ge1}2(8d)^{k-1}|z|^k\Delta_k,\qquad
+ \Gamma(z)=\sup_{k\ge1}\frac{|z|^k\Delta_k}{\sqrt{k}} .
+\end{equation}
+\begin{theorem}[Weighted bounds and common separation]\label{thm:uniform}
+For \(0<|z|\le(64Bd)^{-1}\) and \(0<\eta\le1/4\), if the worlds differ on a legal motif, then
+\[
+ \tfrac{3}{64}S_d(z)^{-2}\log(1/\eta)
+ \ \le Q^*(z,\eta)\le\
+ 44\Gamma(z)^{-2}\log(1/\eta).
+\]
+Suppose \(m\) is the first distinguishing size, \(\delta=\Delta_m>0\), and \(\Delta_k\le\delta A^k\) for all \(k\ge m\), with fixed \(A>0\). For \(0<|z|\le\min\{(64Bd)^{-1},(16dA)^{-1}\}\),
+\[
+ Q^*(z,\eta)=\Theta_{d,B,m,A}\bigl(\delta^{-2}|z|^{-2m}\log(1/\eta)\bigr).
+\]
+These bounds are uniform over the world pair, \(\delta,z,\eta\) under the stated conditions. If all the \(\Delta_k\) are zero then \(Q^*=+\infty\).
+\end{theorem}
+\begin{proof}
+Fix a realised graph and signs, and let \(M\) be the largest absolute difference of the two deletion ratios over all nonempty induced subgraphs and root vertices. Apply \eqref{eq:delete} to each world, telescope the difference, and separate the contribution of the difference in weights from that of the difference in inverse products. The first contribution is at most \(S_d(z)\), since \(|w_\mu(S)-w_\nu(S)|\le |z|^{|S|}\Delta_{|S|}\), and Lemma~\ref{lem:count} gives \((4d)^{k-1}2^k=2(8d)^{k-1}\). Absolute convergence follows from \(\Delta_k\le2B^k\).
+
+For the second contribution use the same deletion order in the two worlds. Each inverse ratio has modulus at most \((1-a_0)^{-1}\). A single inverse difference is at most \(M/(1-a_0)^2\), by the identity \(u^{-1}-v^{-1}=(v-u)/(uv)\). Telescoping a product with \(\ell\le dk\) factors bounds its change by \(\ell M(1-a_0)^{-(\ell+1)}\le 2^k dk M/(1-a_0)\). The difference in root ratios contributed by these terms is at most
+\[
+ \frac{2dx}{(1-a_0)(1-8dx)^2} M,\qquad x=B|z|.
+\]
+At \(dx\le1/64\) the multiplier is at most \(4/49<1/2\). Consequently \(M\le2S_d(z)\), and the predictive rate gap is at most \(S_d(z)\) by Lemma~\ref{lem:testing}. This yields the KL lower bound on cost. For the upper bound, choose a single legal motif with \(g_F/\sqrt{|F|}\ge\Gamma(z)/2\) by the definition of supremum, then apply Lemma~\ref{lem:repetition}.
+
+Under the common separation condition, \(8dA|z|\le1/2\), so \(S_d(z)\le4(8d)^{m-1}A^m\delta|z|^m\). Also \(\Gamma(z)\ge\delta |z|^m/\sqrt m\). Substitution gives the uniform two-sided result. Proposition~\ref{prop:equiv} handles zero gaps.
+\end{proof}
+
+\section{Sharp uniform complexity for a fixed finite type}\label{sec:finite}
+
+A type fixes the latent dimension \(p\), the list of finitely many kernel labels with their arities, the participation cap \(D\), and the family of legal labelled motifs, with kernels identified by label. Within a type the values of the kernel coefficients and both latent laws may vary, subject to the common bound \(B\) and the model of Section~\ref{sec:model}.
+
+\begin{theorem}[Finite-type uniformity]\label{thm:finite}
+Fix a finite type and \(B>0\). There are \(z_*>0\) and an integer \(K\) depending only on the type and \(B\), such that for \(0<|z|\le z_*\), whenever some motif distinguishes,
+\[
+ Q^*(z,\eta)\asymp \Gamma(z)^{-2}\log(1/\eta),\qquad
+ \Gamma(z)=\max_{1\le k\le K}|z|^k\Delta_k/\sqrt{k}.
+\]
+The implied constants are uniform over both laws, the kernel values, the gaps, \(z\) and \(0<\eta\le1/4\). If all gaps up to \(K\) vanish, all gaps vanish.
+\end{theorem}
+\begin{proof}
+\emph{Bounded coordinates.}
+Work separately in each world. Let \(E\) be the linear span of the support of its law. Kernel bounds extend from almost sure bounds to the product of the supports, since the kernels are continuous and the points in each query have independent laws. For every catalogue kernel and slot, fixing other arguments in the support gives linear functionals on \(E\). Quotient \(E\) by their common kernel. Multilinearity and the spanning property imply that replacing any one argument by an element of this common kernel contributes zero, even with the remaining arguments in \(E\). Thus all the kernels descend. A finite basis of the induced dual space consists of such functionals, each bounded by \(B\) on the support. Consequently the projected support is bounded. Its closed symmetric convex hull is compact and spans the quotient. Pick a maximum absolute determinant basis in that hull. Replacing any basis vector by a vector in the hull shows every coordinate of that vector has modulus at most one. By multilinearity, the kernel bound extends one slot at a time to the symmetric convex hull and its closure. Hence all kernel coefficients in this basis are bounded by \(B\), and all moments of the coordinates are bounded by one. If the quotient has dimension zero, all positive-arity kernels on its support evaluate to zero. Pad by zero coordinates to dimension \(p\). This changes no contractions. The same catalogue labels still identify the physical queries.
+
+\emph{Polynomial coefficients.}
+Take a rational polynomial ring in the kernel coefficients and moment tensor entries of orders \(1,\ldots,D\) in the two representations. Treat the entries as independent indeterminates. A connected legal motif \(F\) of size \(k\) has contraction difference polynomial \(P_F\), of degree at most \((r+1)k\) and coefficient absolute sum at most \(2p^{rk}\). Indeed a contraction uses one kernel factor per query and one moment factor per used site, and has at most \(p^{rk}\) slot assignments per world. All evaluation points lie in the same coordinate box with radius \(L=\max(1,B)\). The ideal generated by the \(P_F\)'s is fixed by the type. If it is zero, there are no distinguishing motifs. Otherwise Noetherianity selects finitely many original generators \(f_i=P_{F_i}\); let \(K\) be their largest motif size.
+
+Choose a monic lexicographic Gr\"obner basis \(g_j=\sum_i a_{ji}f_i\) of the ideal, and set \(H=\max(1,\max_j\sum_i\sup_{[-L,L]}|a_{ji}|)\), with the supremum over the full coordinate box. Let \(T\) be the maximum coefficient absolute sum of the tails \(g_j-\operatorname{LM}(g_j)\). A positive integer weight vector \(w\) can make every leading term of the finite basis heavier than every term of its tail. To find one, choose weights from the least to the most significant lexicographic coordinate, making each weight exceed the total weighted differences in the already assigned less significant coordinates of all the finitely many comparisons. Put \(W=\max_i w_i\).
+
+In the division of a monomial of weight \(n\), each replacement of a multiple of a leading monomial puts terms of strictly smaller weight into the pending expression. At depth \(j\) the sum of formal coefficient absolute values is at most \(T^j\). The basis multiplier recorded at any replacement is a monomial of weight at most \(n\), evaluating to at most \(L^n\) in absolute value. Irreducible terms go to the remainder. The total absolute evaluation of all recorded multipliers is bounded by \(L^n\sum_{j=0}^{n}T^j\le L^n(2+T)^{n+1}\). Divide each input monomial in this manner. Combining the remainders gives a polynomial whose monomials are all irreducible and which is congruent to the input. For an input in the ideal it is zero, by the leading-monomial property of a Gr\"obner basis. Evaluating the basis representations and using \(n\le W(r+1)k\) now gives, for a fixed \(C\ge1\),
+\begin{equation}\label{eq:growth}
+ \Delta_k\le C^k M,\qquad M=\max_{1\le j\le K}\Delta_j .
+\end{equation}
+The number of evaluation coordinates is finite and fixed before either world is chosen. For example \(C=2H(2+T)p^r[L(2+T)]^{W(r+1)}\) suffices. This argument is related to finite-ideal coefficient domination in the theory of Bautin ideals \cite{batenkov}.
+
+\emph{Same-signal comparison.}
+Write \(\Gamma_K=\max_{j\le K}|z|^j\Delta_j/\sqrt j\), and assume that \[0<|z|\le\min\{1,(64Bd)^{-1},(16dC)^{-1}\}.\] Then \(M\le\sqrt K |z|^{-K}\Gamma_K\). The first \(K\) terms of \(S_d\) are at most \(\Gamma_K\sum_{j=1}^K2(8d)^{j-1}\sqrt j\). By \eqref{eq:growth}, the rest is at most
+\[
+ \frac{2(8d)^K C^{K+1}\sqrt K\,|z|}{1-8dC|z|}\Gamma_K.
+\]
+Therefore \(S_d\le C_*\Gamma_K\) with a fixed \(C_*\). Each term of \(\Gamma\) at \(k>K\) is bounded by \[\Gamma_K \sqrt{K/k}\,C^{K+1}|z|(C|z|)^{k-K-1}.\] By additionally imposing \(|z|\le1/(2C^{K+1})\), the maximum is in the first \(K\) sizes. Theorem~\ref{thm:uniform} gives the result, including exact equivalence when \(\Gamma_K=0\).
+\end{proof}
+
+\paragraph{A finite type that can be calculated by hand.}
+For the full scalar pair catalogue with \(K(x,y)=xy\), \(D=2\) and \(|X|\le1\), a connected design is a path or a cycle, including the reversed two-edge cycle. With \(a=(\E X)^2\) and \(v=\E X^2\), a \(k\)-edge path has contraction \(av^{k-1}\) and a cycle has contraction \(v^k\). Let \(M_3\) bound the differences of \(a,av,v^2,v^3\), each realised by size at most three. Every integer \(n\ge2\) is a sum of twos and threes, so telescoping a product of \(v^2,v^3\), and optionally \(a\), bounds the gap of either kind of length-\(k\) motif by \(kM_3\). The short path cases use \(a,av\) directly. This gives a visible instance of the finite tail control used in Theorem III.
+
+\section{Limits of uniformity across types}\label{sec:counter}
+\begin{theorem}[Block evidence versus the single-motif scale]\label{thm:diamond}
+There is no positive lower-bound constant for \(Q^*\Gamma(z)^2/\log(1/\eta)\) uniform over latent dimensions, even for \(B=1\), arity two, \(D=4\), a single bilinear kernel in each instance and the full legal catalogue. The ratio can tend to zero for two laws whose total variation tends to zero, at signals tending to zero. There is also a fixed-dimension example if the legal family may vary.
+\end{theorem}
+\begin{proof}
+Let \(s\ge3\), \(m=2s\), \(H_0=C_{2m}\), \(H_1=C_m\sqcup C_m\). Use \(p=4m\). In world \(i\) the latent point is a uniformly chosen coordinate vector from the vertices of \(H_i\) with probability \(\tau\in(0,1]\), and is zero otherwise. Use the adjacency matrix of \(H_0\sqcup H_1\) as the common bilinear form. The two laws have total variation \(\tau\). For a connected query multigraph \(G\) with \(v\) nonisolated vertices, the contraction is \((\tau/(2m))^v\operatorname{hom}(G,H_i)\), also when a pair appears in both orders. Here a homomorphism maps each edge to an edge of the target.
+
+Both targets are double covers of \(C_m\), one connected and one trivial. For each homomorphism to the base, choose a spanning tree of \(G\) and lift it from either root copy. The connected cover admits the two lifts precisely if the signed number of turns around \(C_m\) is even on every fundamental cycle. The trivial cover always admits both. A fundamental cycle of length below \(m\) has winding zero, because each edge step advances by \(+1\) or \(-1\). Thus every contraction of size below \(m\) agrees. To have a lost lift at size \(m\) requires a simple fundamental cycle using all \(m\) edges. There are \(2m\) base walks of winding \(1\) or \(-1\) on that cycle and each loses two lifts. Consequently \(\Delta_m=\delta_m=4m(\tau/(2m))^m\). All contractions lie in \([0,1]\). With \(0<|z|\le\min(\delta_m/2,1/(2m),1/448)\), each term at \(k>m\) is no larger than the term at \(m\), so \(\Gamma=|z|^m\delta_m/\sqrt m\).
+
+Arrange \(s\) vertices cyclically and connect each pair of cyclic neighbours by two internally disjoint paths of length two, using private intermediate sites. Give each of the \(h=4s=2m\) edges one order; this is legal at degree four. Choosing one path per segment gives \(N=2^s\) distinct \(m\)-cycle edge sets. Let \(p_i\) be the block density relative to uniform independent signs. The Walsh characters in \eqref{eq:likelihood} are orthonormal under that reference law \(U\), so
+\[
+ V=\E_U(p_1-p_0)^2
+   =\sum_{S\subseteq[h]}|z|^{2|S|}|T_1(S)-T_0(S)|^2
+   \ \ge N|z|^{2m}\delta_m^2.
+\]
+Since \(h|z|\le1\), both densities are at most \(e\). The squared Hellinger distance in the convention \(H^2=1-\E_U\sqrt{p_0p_1}\) is at least \(V/(8e)\) by factoring the difference of square roots. In distinct block copies affinity multiplies. A likelihood-ratio test has sum of errors at most affinity, so \(\lceil 8e\log(1/\eta)/V\rceil\) copies suffice. The ceiling is absorbed by an absolute constant since \(V\le4e^2\). Hence
+\[
+ \frac{Q^*\Gamma^2}{\log(1/\eta)}
+ \le C_0\frac{h}{mN}=2C_0\,2^{-s}.
+\]
+For instance take \(\tau=1/m\) and \(z\) the minimum of \(\delta_m/4,1/(2m),1/448\).
+
+For a fixed dimension take \(s\) diamonds in a chain and add an edge between its endpoints. Fix one orientation and allow subconfigurations of disjoint copies of this block and their relabellings. It has \(h=4s+1\) edges, degree at most four, and \(N=2^s\) odd cycles of shortest length \(m=2s+1\). Every odd cycle uses the added edge and a path through all the diamonds. In world \(b=\pm1\) a site takes \((\sigma,b\sigma)\) with probability \(\tau\), where \(\sigma\) is fair, and is zero otherwise. For the kernel \(x_1y_2\), a selected graph has contraction \(b^k\tau^v\) when all its degrees are even, and zero otherwise. Any even-degree edge set of odd size contains an odd cycle, by decomposition into edge-disjoint cycles. It follows that \(\Delta_m=2\tau^m\), since at size \(m\) each such set is a shortest odd cycle. Smaller contractions agree. Higher gaps are bounded by two. For \(0<|z|\le\min(\Delta_m/4,1/h,1/448)\), the same Walsh argument and affinity test give \(Q^*\Gamma^2/\log(1/\eta)\le C_0 h/(mN)\). Here the family changes with \(s\), while \(p=2\).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.80,every node/.style={font=\small}]
+\foreach \a/\i in {90/0,210/1,330/2}{\coordinate (c\i) at (\a:1.55);}
+\foreach \i/\j in {0/1,1/2,2/0}{
+\path (c\i)--(c\j) coordinate[pos=.5] (mid);
+\path (mid)--(0,0) coordinate[pos=.45] (inner);
+\path (0,0)--(mid) coordinate[pos=1.75] (outer);
+\draw[thick] (c\i)--(inner)--(c\j);
+\draw[thick] (c\i)--(outer)--(c\j);
+\fill (inner) circle (2pt); \fill (outer) circle (2pt);}
+\foreach \i in {0,1,2}{\fill (c\i) circle (3pt);}
+\end{tikzpicture}
+\caption{The design for \(s=3\). Each large dot is used four times. Choosing either of two routes on each side gives eight different six-edge cycle masks from twelve queries. Orthogonality is taken under the uniform reference measure.}
+\end{figure}
+
+\begin{proposition}[A longer motif can govern the cost]\label{thm:counter}
+Take the scalar kernel \(K(x,y,w)=xyw\), the full catalogue of ordered triples of distinct sites and \(D=2\). Let \(\mu\) concentrate at \(1/2\), and let \(\nu_\epsilon\) be supported on \(\Bnd\) with mean \(1/2+\epsilon\), where \(0<\epsilon\le1/8\). For \(0<|z|\le1/256\) and \(0<\eta\le1/4\), with absolute implied constants,
+\[
+ Q^*(z,\eta)=\Theta\bigl((\epsilon|z|+|z|^2)^{-2}\log(1/\eta)\bigr).
+\]
+For \(0<\tau\le1\), replacing \(\nu_\epsilon\) by \((1-\tau)\mu+\tau\nu_\epsilon\) multiplies this order by \(\tau^{-2}\), uniformly in \(\tau\). In that family \(\TV(\mu,(1-\tau)\mu+\tau\nu_\epsilon)=\tau\).
+\end{proposition}
+\begin{proof}
+Here \(B=1\), \(d=4\). A single query's gap is \((1/2+\epsilon)^3-1/8\asymp\epsilon\), so \(m=1\). Two distinct orders on the same three sites have shared support and respect \(D=2\). The product of their kernels is \(X_1^2X_2^2X_3^2\); its gap is \(1-1/64=63/64\). Thus \(\Gamma(z)\) is at least a constant times \(\epsilon |z|+|z|^2\). Conversely \(\Delta_1\asymp\epsilon\) and \(\Delta_k\le2\) for \(k\ge2\), so the geometric series gives \(S_d(z)\le C(\epsilon|z|+|z|^2)\). Apply Theorem~\ref{thm:uniform}.
+
+For the mixture, the first two scalar moments are \(1/2+\tau\epsilon\) and \(1/4+3\tau/4\). The two gaps used above are now of orders \(\tau\epsilon\) and \(\tau\), uniformly, by factorising the differences of cubes. Couple every latent site by changing it with probability \(\tau\), independently across sites. A \(k\)-motif uses at most \(3k\) sites and its product is bounded by 1. A union bound gives \(\Delta_k\le6k\tau\); the weighted tail is then \(O(\tau|z|^2)\) in the fixed disk. This proves the mixture claim. Its total variation is \(\tau\) because the two mixing laws have disjoint supports.
+\end{proof}
+At fixed \(\eta\) and \(\epsilon=z^2\), the formula using only the first gap predicts order \(|z|^{-6}\), whereas the optimal cost has order \(|z|^{-4}\). For the mixture with \(\tau=|z|\), the corresponding orders are \(|z|^{-8}\) and \(|z|^{-6}\). Both comparisons concern simultaneous limits of the worlds and signal. The fixed-pair guarantee in Theorem~\ref{thm:fixed} still applies when the laws are held fixed before taking \(z\) to zero.
+
+\section{Applications and growing-degree regimes}\label{sec:applications}
+\paragraph{Moment matching.} Suppose both worlds have finite moments through order \(D\), and all their moment tensors through that order agree. In each monomial of the product of multilinear kernels, the degree at a site is bounded by its query participation, hence by \(D\). Independence factors the expectation by site, and equality of the relevant tensor components gives equality of contractions. Proposition~\ref{prop:equiv} gives full adaptive equivalence. Absolute integrability of each monomial follows from the finite moments and independence. A fixed catalogue can have additional symmetries, so the converse needs its own identifiability conditions.
+
+\paragraph{Growing degree and adaptive advantages.} Theorem~\ref{thm:fixed} retains the factor \(d^{-2m+2}\) in its lower bound and requires \(Bd|z|\le1/32\). Take iid points \(X_i=(U_i,1)\) with \(U_i\) fair signs. Use the ordered pairs \((0,i)\) for \(1\le i\le n\) and kernel \(B x_1y_2\), which are legal at \(D=n\) in the unrestricted pair catalogue. These queries form a clique in the intersection graph. The general bound \(d=2n-1\) works for the whole catalogue. On the all-positive path,
+\[
+ Z(z)=\big((1+Bz)^n+(1-Bz)^n\big)/2 .
+\]
+For \(n\ge2\) this polynomial has a root at \(i\tan(\pi/(2n))/B\), by substituting and checking the phases. Thus the order \(1/(Bd)\) is sharp for a disk uniform over graphs and prefixes. This is a statement about complex zeros. The supplement gives the separate optimal statistical transition \(\max\{|z|^{-2},\,|z|^{-4}/D\}\log(1/\eta)\) for a specified one-site-reading kernel. In a two-world, two-action example at a fixed interior signal the exact optimal budgets are six and seven.
+
+\section{Limitations and open problems}\label{sec:discussion}
+Theorem~\ref{thm:finite} makes the two scales comparable for a fixed type at sufficiently small signal. Theorem~\ref{thm:diamond} gives a sequence of types where a single-motif scale misses the information in a larger block. A sharp general cost criterion incorporating such blocks is open. For a fixed pair and participation cap, Theorem I sandwiches \(Q^*\le Q_{\rm na}\) between matching orders. The corresponding comparison for general kernels with a growing participation cap is open. The available one-site and trilinear results cover particular parts of this phase diagram. The supplement studies a fixed-signal separation and gives an effective identification length for the full finite catalogue. That length detects inequality of evaluated contractions. The ideal generators used in Theorem~\ref{thm:finite} control polynomial coefficients, and the identification length provides no bound for their sizes by the given argument.
+
+The fixed-motif independent-sample exponent and the polymer zero-free method have established precedents. The contribution examined here is their statistical connection to reuse and adaptive histories, and its weighted extension to nearby laws. The comparisons in Section~\ref{sec:intro} establish the stated overlaps and scope; priority against all dependent-experiment literature remains open.
+
+The geometric comparison in the supplement requires a specified edge channel, latent sampling rule and legal budget. Establishing these hypotheses for a concrete geometric experiment is an open application. Full formalization of the principal theorems and the historical priority of the combined statements also remain open.
+
+\appendix
+\section{Evidence and AI assistance}\label{sec:repro}
+Proofs of I--IV appear above. The supplementary material supplies separate arguments for the one-site model, the finite decision problem, the growing-degree product example, effective distinction and the geometric transfer. The accompanying reproducibility notes identify exact finite calculations and their expected values. Six archived Lean files concern finite deletion, inverse products, finite testing, intersection degree and control arithmetic. The end-to-end minimax proofs, polynomial-ideal argument and diamond construction have ordinary proofs and await machine formalization. The formal status is \emph{partially formalized}.
+
+AI systems assisted with mathematical derivations, counterexample search, program construction, source comparisons, checks and manuscript preparation. The researcher directed the question and scope and specified the verification requirements. The author list, contributor attributions and responsibility statement await human approval. This preprint has not undergone human peer review.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,32 @@
+{
+  "KL.lean": {
+    "sha256": "8fcd911bb372bee556b817107c426ce4c3c17b42a87bafaeede87f5be060b918",
+    "historical_printed_declarations": 22,
+    "replayed_here": false
+  },
+  "Polymer.lean": {
+    "sha256": "d8dbdb687654baec532476ae03ef8e4703c49c6f1788858c69ac276915fe9ef1",
+    "historical_printed_declarations": 3,
+    "replayed_here": false
+  },
+  "Disk.lean": {
+    "sha256": "0d4bbbae7b26944c5e413cd0082f20e68c757d85e402e3c6090d3d623bf0d441",
+    "historical_printed_declarations": 1,
+    "replayed_here": false
+  },
+  "Information.lean": {
+    "sha256": "3573240f26ddfb6e766989a2ffd18ed41ad688a33bbe262122b62ecd53ee0370",
+    "historical_printed_declarations": 1,
+    "replayed_here": false
+  },
+  "IntersectionDegree.lean": {
+    "sha256": "400bc0d28c1c220e70ab582e86997ff520f8e2971151f1082639bfc4c115a668",
+    "historical_printed_declarations": 1,
+    "replayed_here": false
+  },
+  "BinaryControl.lean": {
+    "sha256": "cd23e4d332de43f41dc21e5f266c599976900dd9b5066b819a0abb2c90184575",
+    "historical_printed_declarations": 2,
+    "replayed_here": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "shared_pair": {
+    "product_gap": "1/64",
+    "signal": "1/8"
+  },
+  "finite_type_inequalities": 6750,
+  "diamond": {
+    "edges": 9,
+    "sign_patterns": 512,
+    "m": 5,
+    "shortest_masks": 4,
+    "exact_energy": "1/68719476736"
+  },
+  "cover_trace_gaps": {
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48
+  }
+}

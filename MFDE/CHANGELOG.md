@@ -1,0 +1,15 @@
+# Changelog
+
+## 1.0.0 · author-review candidate · 2026-12-11
+
+- Typeset the article with full ordinary proofs of I–IV and a separate supplement covering BC★, B6, C×, D+, D− and E.
+- Clarified the fixed-cap comparison with nonadaptive designs, the factorial overlap calculation and the cost of restoring unary queries in network legalization.
+- Added the two-query illustration, an explicit scalar finite-type calculation and a diamond-ring diagram.
+- Replayed archived finite checks, added exact release examples and documented the six historical Lean checks.
+- Added provisional citation, disclosure, reproduction instructions and proposed release metadata.
+
+## Final author-review preparation
+
+- Added provisional author metadata and draft CC BY 4.0 and MIT terms.
+- Regenerated both PDFs, inspected all pages and checked title and author metadata.
+- Recorded final author and rights-holder approvals as outstanding.

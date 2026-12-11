@@ -1,0 +1,48 @@
+# Project ABYSS
+
+An independent collaborative research project exploring the mathematical foundations of latent structures, information theory, and geometric inference.
+
+## Research Areas
+
+- Latent Structure Identification
+- Information-Theoretic Limits
+- Adaptive Statistical Inference
+- Geometric Graph Analysis
+- Formal Mathematical Verification
+
+## Research Projects
+
+### MFDE — Adaptive Weak-Signal Latent-Variable Queries
+
+Research on the mathematical limits of identifying latent distributions through adaptive and dependent observations.
+
+**Main results:**
+
+- Minimum distinguishing motif theorem
+- Uniform adaptive query complexity bounds
+- Sharp complexity characterization for fixed finite model types
+- Counterexamples to universal single-motif bounds
+
+[MFDE materials](MFDE/README.md) and [reproduction guide](MFDE/REPRODUCIBILITY.md)
+
+**Version:** 1.0.0
+
+**Status:** Preprint under author review.
+
+## Mathematical Verification
+
+The project combines ordinary mathematical proofs, computational verification, and partial formalization using Lean 4 and Mathlib.
+
+## Contributors
+
+The MFDE preprint lists Shunsuke NAKAO (Independent Researcher) and Ryotaro HATANAKA in provisional order. Ryotaro HATANAKA's affiliation and the final order await confirmation.
+
+## Research Integrity
+
+AI-assisted research, mathematical derivations, and computational verification are disclosed in the accompanying research materials.
+
+The manuscripts have not yet undergone formal human peer review.
+
+## License
+
+Pending author approval.
